@@ -1,5 +1,5 @@
-cat << 'EOF' > gerar_logs.py
 #!/usr/bin/env python3
+"""Gera logs HTTP sintéticos reproduzíveis em CSV, sem dependências externas."""
 import argparse
 import csv
 import random
@@ -30,15 +30,19 @@ def gerar(qtd, destino, semente, ips, inicio):
     print(f'Gerados {qtd} registros em {destino} (semente={semente}).')
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--registros', type=int, required=True)
-    parser.add_argument('--saida', required=True)
-    parser.add_argument('--semente', type=int, default=42)
-    parser.add_argument('--ips', type=int, default=500)
-    parser.add_argument('--inicio', default='2026-10-01T00:00:00')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--registros', type=int, required=True, help='Quantidade de registros (>= 1)')
+    parser.add_argument('--saida', required=True, help='Caminho do CSV de saída')
+    parser.add_argument('--semente', type=int, default=42, help='Semente para reprodução (padrão: 42)')
+    parser.add_argument('--ips', type=int, default=500, help='Número de IPs distintos (1 a 16777216)')
+    parser.add_argument('--inicio', default='2026-10-01T00:00:00', help='Data/hora ISO inicial')
     args = parser.parse_args()
-    gerar(args.registros, args.saida, args.semente, args.ips, args.inicio)
+    if args.registros < 1 or not 1 <= args.ips <= 16777216:
+        parser.error('--registros deve ser >= 1 e --ips deve estar entre 1 e 16777216')
+    try:
+        gerar(args.registros, args.saida, args.semente, args.ips, args.inicio)
+    except ValueError as exc:
+        parser.error(str(exc))
 
 if __name__ == '__main__':
     main()
-EOF
