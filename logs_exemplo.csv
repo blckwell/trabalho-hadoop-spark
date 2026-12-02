@@ -1,0 +1,21 @@
+# Limpar saídas anteriores, se existirem
+hdfs dfs -rm -r -f /saida/mr_exemplo_* /saida/spark_exemplo
+
+# Rodar Hadoop MapReduce (Q1, Q2, Q3)
+hadoop jar mapreduce/logs-mr.jar Q1TotalAcessos /dados/logs/logs_exemplo.csv /saida/mr_exemplo_q1
+hadoop jar mapreduce/logs-mr.jar Q2AcessosPorIp /dados/logs/logs_exemplo.csv /saida/mr_exemplo_q2
+hadoop jar mapreduce/logs-mr.jar Q3AcessosPorStatus /dados/logs/logs_exemplo.csv /saida/mr_exemplo_q3
+
+# Visualizar saídas do MapReduce
+hdfs dfs -cat /saida/mr_exemplo_q1/part-*
+hdfs dfs -cat /saida/mr_exemplo_q2/part-*
+hdfs dfs -cat /saida/mr_exemplo_q3/part-*
+
+# Rodar PySpark (Q1 a Q5)
+spark-submit spark/consultas.py --entrada /dados/logs/logs_exemplo.csv --saida /saida/spark_exemplo --consulta todas
+
+# Visualizar saídas do Spark
+for q in q1 q2 q3 q4 q5; do
+  echo "=== SPARK $q ==="
+  hdfs dfs -cat /saida/spark_exemplo/$q/part-*
+done
