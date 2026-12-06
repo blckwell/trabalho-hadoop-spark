@@ -1,0 +1,10 @@
+framework,configuracao,dataset,consulta,execucao,tempo_segundos
+Spark,local_1core,1m,Q2,1,28.0169
+Spark,local_1core,1m,Q2,2,29.1844
+Spark,local_1core,1m,Q2,3,27.9130
+Spark,local_2cores,1m,Q2,1,29.5547
+Spark,local_2cores,1m,Q2,2,28.9253
+Spark,local_2cores,1m,Q2,3,29.2534
+Spark,local_4cores,1m,Q2,1,30.1647
+Spark,local_4cores,1m,Q2,2,31.0962
+Spark,local_4cores,1m,Q2,3,31.8001
